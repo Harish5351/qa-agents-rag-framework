@@ -1,0 +1,109 @@
+{
+  "Verify that the product page shows all product details": {
+    "product": "Samsung galaxy s6",
+    "expected_price": "$360 *includes tax"
+  },
+  "Verify that every listed product opens its own page": {
+    "expected_products": [
+      {
+        "name": "Samsung galaxy s6",
+        "price": "$360"
+      },
+      {
+        "name": "Nokia lumia 1520",
+        "price": "$820"
+      },
+      {
+        "name": "Nexus 6",
+        "price": "$650"
+      },
+      {
+        "name": "Samsung galaxy s7",
+        "price": "$800"
+      },
+      {
+        "name": "Iphone 6 32gb",
+        "price": "$790"
+      },
+      {
+        "name": "Sony xperia z5",
+        "price": "$320"
+      },
+      {
+        "name": "HTC One M9",
+        "price": "$700"
+      },
+      {
+        "name": "Sony vaio i5",
+        "price": "$790"
+      },
+      {
+        "name": "Sony vaio i7",
+        "price": "$790"
+      },
+      {
+        "name": "Apple monitor 24",
+        "price": "$400"
+      },
+      {
+        "name": "MacBook air",
+        "price": "$700"
+      },
+      {
+        "name": "Dell i7 8gb",
+        "price": "$700"
+      },
+      {
+        "name": "2017 Dell 15.6 Inch",
+        "price": "$700"
+      },
+      {
+        "name": "ASUS Full HD",
+        "price": "$230"
+      },
+      {
+        "name": "MacBook Pro",
+        "price": "$1100"
+      }
+    ]
+  },
+  "Verify that an unknown product shows a clear message": {
+    "unknown_product_id": "9999",
+    "not_found_words": [
+      "not found",
+      "does not exist",
+      "no such product"
+    ],
+    "placeholder": "undefined"
+  },
+  "Verify that an unknown product cannot be added to the cart": {
+    "unknown_product_id": "9999",
+    "added_alert": "Product added"
+  },
+  "Verify that a guest can add a product to the cart": {
+    "products_to_add": [
+      "Samsung galaxy s6"
+    ],
+    "expected_alert": "Product added",
+    "expected_products": [
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      }
+    ],
+    "expected_total": "360"
+  },
+  "Verify that a customer can add a product to the cart": {
+    "products_to_add": [
+      "Samsung galaxy s6"
+    ],
+    "expected_alert": "Product added.",
+    "expected_products": [
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      }
+    ],
+    "expected_total": "360"
+  }
+}

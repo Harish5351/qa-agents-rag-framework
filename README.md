@@ -88,6 +88,7 @@ testdata/                 one JSON file per module, keyed by scenario title
 environment.py            Before / After hooks, loaded by Behave
 run_tests.py              runs the features in parallel and writes the reports
 day-04/                   Day 4 submission: stories, test cases and three QA agents
+day-05/                   Day 5 submission: RAG, test framework and automation agents
 ```
 
 A feature file calls steps, steps call page objects, and page objects read selectors through `utils/locator_reader.py`.

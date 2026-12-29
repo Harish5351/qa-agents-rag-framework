@@ -1,0 +1,13 @@
+rag/.venv/
+rag/chroma_db/
+.venv/
+__pycache__/
+.mypy_cache/
+.env
+reports/
+*.log
+.mcp.json
+.playwright-mcp/
+node_modules/
+dist/
+.claude/settings.local.json
