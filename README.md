@@ -8,6 +8,7 @@ The scenarios come from the test cases in `docs/Testcases`, and each one has the
 
 - Windows, macOS or Linux with Python 3.13
 - Internet access, because the tests run against the live site
+- Node.js 22.18 or later, only for the Allure report
 
 ## Install
 
@@ -30,6 +31,7 @@ Copy-Item .env.example .env
 | `BASE_URL` | Address of the site |
 | `BROWSER` | `chromium`, `firefox` or `webkit` (install the browser first) |
 | `HEADLESS` | `false` shows the browser |
+| `OPEN_REPORT` | Optional. `true` opens the Allure report after a run that does not use `run_tests.py` |
 | `TIMEOUT` | Longest wait for one action or check, in milliseconds |
 | `VIEWPORT_WIDTH`, `VIEWPORT_HEIGHT` | Size of the page |
 | `RETRY_COUNT` | Extra attempts for a failed scenario |
@@ -45,8 +47,15 @@ Copy-Item .env.example .env
 | Regression or negative tests | `.venv\Scripts\python run_tests.py regression` (or `negative`) |
 | One test case | `.venv\Scripts\python run_tests.py --tags "@TC-CRT-001"` |
 | One module | `.venv\Scripts\python run_tests.py --feature cart` |
+| One test case, then open its Allure report | `.venv\Scripts\python run_tests.py --feature checkout --tags "@TC-CHK-002" --report` |
 | Only confirmed behaviour | `.venv\Scripts\python run_tests.py --tags "not @assumed"` |
 | Type check | `.venv\Scripts\python -m mypy` |
+
+`--report` works with every `run_tests.py` command. It builds the Allure report and opens it in the browser. The first time, it downloads Allure.
+
+To watch the browser, run `$env:HEADLESS="false"` in the same terminal first.
+
+To run a scenario from its feature file, install the VS Code extension Behave VSC (`jimasp.behave-vsc`, pre-release) and click the run icon. `.vscode/settings.json` makes these runs show the browser and open the Allure report.
 
 Three features run at the same time. Change that with `--workers`, but keep it low, because the site is a shared public demo.
 
@@ -55,6 +64,8 @@ Three features run at the same time. Change that with `--workers`, but keep it l
 - `reports/cucumber-report.html`: every scenario, with the error, page address, last alert and screenshot of each failure
 - `reports/cucumber-report.json`: the same results as data
 - `reports/parts`: the console output of each feature
+- `reports/allure-results`: the Allure results, in a new folder for each run
+- `reports/allure-report/index.html`: the Allure report of the last run that opened one, as one file that you can share. A failed step has the page address, last alert and screenshot
 
 ### Tags
 

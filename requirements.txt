@@ -4,3 +4,5 @@ playwright==1.66.1
 python-dotenv==1.2.5
 # Type check
 mypy==2.5.0
+# Allure results
+allure-behave==2.17.0

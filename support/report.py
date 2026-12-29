@@ -1,13 +1,21 @@
 """Merges the results of all workers into one JSON and one HTML report."""
 
 import json
+import shutil
+import subprocess
+import webbrowser
 from base64 import b64decode
 from collections import Counter
+from datetime import datetime
 from html import escape
 from pathlib import Path
 from typing import TypedDict
 
 from support.config import REPORTS_DIR
+from utils.logger import get_logger
+
+LOGGER = get_logger(__name__)
+ALLURE_VERSION = "3.34.1"
 
 
 class Embedding(TypedDict):
@@ -64,6 +72,37 @@ def write_reports(parts: list[Path]):
     report.write_text(json.dumps(features, indent=2), encoding="utf-8")
     report.with_suffix(".html").write_text(_page(features, counts), encoding="utf-8")
     return counts
+
+
+def new_allure_results():
+    """Return a new folder for the Allure results of one run."""
+    return REPORTS_DIR / "allure-results" / datetime.now().strftime("%Y%m%d-%H%M%S")
+
+
+def open_allure_report(results: Path):
+    """Build the Allure report and open it. A problem here never fails the tests."""
+    try:
+        page = build_allure_report(results)
+    except RuntimeError as error:
+        LOGGER.error("%s", error)
+        return
+    LOGGER.info("Allure report: %s", page)
+    if not webbrowser.open(page.as_uri()):
+        LOGGER.warning("The browser could not be opened. Open the report yourself.")
+
+
+def build_allure_report(results: Path):
+    """Build one HTML file from the Allure results of a run. Return its path."""
+    npx = shutil.which("npx")
+    if not npx:
+        raise RuntimeError("No Allure report: npx was not found. Install Node.js 22.18 or later.")
+    folder = REPORTS_DIR / "allure-report"
+    command = [npx, "--yes", f"allure@{ALLURE_VERSION}", "awesome", str(results)]
+    command += ["--single-file", "-o", str(folder)]
+    run = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if run.returncode:
+        raise RuntimeError(f"No Allure report from {results}: {run.stdout}{run.stderr}")
+    return folder / "index.html"
 
 
 def has_scenarios(part: Path):

@@ -23,10 +23,11 @@ class Config:
     retry_count: int
     test_user: str
     test_password: str
+    open_report: bool
 
 
-def _text(name: str):
-    value = os.environ.get(name, "").strip()
+def _text(name: str, default: str = ""):
+    value = os.environ.get(name, default).strip()
     if not value:
         raise RuntimeError(f"{name} is missing. Copy .env.example to .env and set {name}.")
     return value
@@ -39,8 +40,8 @@ def _number(name: str):
     return int(value)
 
 
-def _flag(name: str):
-    value = _text(name).lower()
+def _flag(name: str, default: str = ""):
+    value = _text(name, default).lower()
     if value not in ("true", "false"):
         raise RuntimeError(f"{name} must be true or false, but it is '{value}'.")
     return value == "true"
@@ -61,4 +62,5 @@ def load_config():
         retry_count=_number("RETRY_COUNT"),
         test_user=_text("TEST_USER"),
         test_password=_text("TEST_PASSWORD"),
+        open_report=_flag("OPEN_REPORT", default="false"),
     )
