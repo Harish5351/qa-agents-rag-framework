@@ -1,0 +1,62 @@
+{
+  "Verify that a visitor can create an account and then log in": {
+    "expected_alert": "Sign up successful.",
+    "expected_welcome": "Welcome"
+  },
+  "Verify that a sign up without a username is rejected": {
+    "expected_alert": "Please fill out Username and Password."
+  },
+  "Verify that a sign up without a password is rejected": {
+    "expected_alert": "Please fill out Username and Password."
+  },
+  "Verify that a username that is taken is rejected": {
+    "password": "Other-Pass-2",
+    "expected_alert": "This user already exist.",
+    "expected_welcome": "Welcome"
+  },
+  "Verify that a customer can log in and stays logged in after a reload": {
+    "expected_welcome": "Welcome"
+  },
+  "Verify that a log in with missing details is rejected": {
+    "expected_alert": "Please fill out Username and Password."
+  },
+  "Verify that a log in with an unknown username is rejected": {
+    "expected_alert": "User does not exist."
+  },
+  "Verify that a log in with a wrong password is rejected": {
+    "password": "Wrong-Pass-1",
+    "expected_alert": "Wrong password."
+  },
+  "Verify that a customer can log out": {
+    "expected_welcome": "Welcome"
+  },
+  "Verify that closing the sign up form creates no account": {
+    "expected_alert": "User does not exist."
+  },
+  "Verify that closing the order form places no order": {
+    "products_to_add": [
+      "Samsung galaxy s6"
+    ],
+    "order": {
+      "name": "Test Shopper",
+      "credit card": "4111111111111111"
+    },
+    "expected_products": [
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      }
+    ],
+    "expected_total": "360"
+  },
+  "Verify that closing the contact form sends no message": {
+    "contact": {
+      "email": "qa.tester@example.com",
+      "name": "Test Visitor",
+      "message": "Test message"
+    }
+  },
+  "Verify that a sign up with an empty form is rejected": {
+    "expected_alert": "Please fill out Username and Password."
+  }
+}

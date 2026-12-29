@@ -1,0 +1,230 @@
+{
+  "Verify that a product in the cart shows its image, name and price": {
+    "products_to_add": [
+      "Samsung galaxy s6"
+    ],
+    "expected_alert": "Product added",
+    "expected_products": [
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      }
+    ],
+    "expected_total": "360"
+  },
+  "Verify that the total is the sum of all prices": {
+    "products_to_add": [
+      "Samsung galaxy s6",
+      "Nokia lumia 1520",
+      "Apple monitor 24"
+    ],
+    "expected_alert": "Product added",
+    "expected_products": [
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      },
+      {
+        "name": "Nokia lumia 1520",
+        "price": "820"
+      },
+      {
+        "name": "Apple monitor 24",
+        "price": "400"
+      }
+    ],
+    "expected_total": "1580"
+  },
+  "Verify that the same product added twice has two rows": {
+    "products_to_add": [
+      "Samsung galaxy s6",
+      "Samsung galaxy s6"
+    ],
+    "expected_alert": "Product added",
+    "expected_products": [
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      },
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      }
+    ],
+    "expected_total": "720"
+  },
+  "Verify that removing a product removes only that row": {
+    "products_to_add": [
+      "Samsung galaxy s6",
+      "Nokia lumia 1520",
+      "Apple monitor 24"
+    ],
+    "expected_alert": "Product added",
+    "expected_products": [
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      },
+      {
+        "name": "Nokia lumia 1520",
+        "price": "820"
+      },
+      {
+        "name": "Apple monitor 24",
+        "price": "400"
+      }
+    ],
+    "expected_total": "1580",
+    "product_to_remove": "Nokia lumia 1520",
+    "remaining_products": [
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      },
+      {
+        "name": "Apple monitor 24",
+        "price": "400"
+      }
+    ],
+    "remaining_total": "760"
+  },
+  "Verify that removing one of two identical products keeps the other": {
+    "products_to_add": [
+      "Samsung galaxy s6",
+      "Samsung galaxy s6"
+    ],
+    "expected_alert": "Product added",
+    "expected_products": [
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      },
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      }
+    ],
+    "expected_total": "720",
+    "product_to_remove": "Samsung galaxy s6",
+    "remaining_products": [
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      }
+    ],
+    "remaining_total": "360"
+  },
+  "Verify that removing the last product empties the cart": {
+    "products_to_add": [
+      "Samsung galaxy s6"
+    ],
+    "expected_alert": "Product added",
+    "expected_products": [
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      }
+    ],
+    "expected_total": "360",
+    "product_to_remove": "Samsung galaxy s6"
+  },
+  "Verify that a guest's cart survives a page reload": {
+    "products_to_add": [
+      "Samsung galaxy s6",
+      "Apple monitor 24"
+    ],
+    "expected_alert": "Product added",
+    "expected_products": [
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      },
+      {
+        "name": "Apple monitor 24",
+        "price": "400"
+      }
+    ],
+    "expected_total": "760"
+  },
+  "Verify that a customer's cart survives a page reload": {
+    "products_to_add": [
+      "Samsung galaxy s6",
+      "Apple monitor 24"
+    ],
+    "expected_alert": "Product added.",
+    "expected_products": [
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      },
+      {
+        "name": "Apple monitor 24",
+        "price": "400"
+      }
+    ],
+    "expected_total": "760",
+    "expected_welcome": "Welcome"
+  },
+  "Verify that a customer's cart is kept after logging out and in": {
+    "products_to_add": [
+      "Samsung galaxy s6"
+    ],
+    "expected_alert": "Product added.",
+    "expected_products": [
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      }
+    ],
+    "expected_total": "360",
+    "expected_welcome": "Welcome"
+  },
+  "Verify that a guest cannot see a customer's cart": {
+    "products_to_add": [
+      "Samsung galaxy s6"
+    ],
+    "expected_alert": "Product added.",
+    "expected_products": [
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      }
+    ],
+    "expected_total": "360"
+  },
+  "Verify that a customer can remove a product from the cart": {
+    "products_to_add": [
+      "Samsung galaxy s6",
+      "Nokia lumia 1520",
+      "Apple monitor 24"
+    ],
+    "expected_alert": "Product added.",
+    "expected_products": [
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      },
+      {
+        "name": "Nokia lumia 1520",
+        "price": "820"
+      },
+      {
+        "name": "Apple monitor 24",
+        "price": "400"
+      }
+    ],
+    "expected_total": "1580",
+    "product_to_remove": "Nokia lumia 1520",
+    "remaining_products": [
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      },
+      {
+        "name": "Apple monitor 24",
+        "price": "400"
+      }
+    ],
+    "remaining_total": "760"
+  }
+}

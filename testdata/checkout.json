@@ -1,0 +1,284 @@
+{
+  "Verify that the order form shows the cart total and all fields": {
+    "products_to_add": [
+      "Samsung galaxy s6",
+      "Apple monitor 24"
+    ],
+    "expected_products": [
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      },
+      {
+        "name": "Apple monitor 24",
+        "price": "400"
+      }
+    ],
+    "expected_total": "760",
+    "expected_form_total": "Total: 760",
+    "expected_fields": [
+      "name",
+      "country",
+      "city",
+      "credit card",
+      "month",
+      "year"
+    ]
+  },
+  "Verify that an order without a name is refused": {
+    "products_to_add": [
+      "Samsung galaxy s6"
+    ],
+    "order": {
+      "country": "Testland",
+      "city": "Test City",
+      "credit card": "4111111111111111",
+      "month": "12",
+      "year": "2030"
+    },
+    "expected_alert": "Please fill out Name and Creditcard.",
+    "expected_products": [
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      }
+    ],
+    "expected_total": "360"
+  },
+  "Verify that an order without a credit card is refused": {
+    "products_to_add": [
+      "Samsung galaxy s6"
+    ],
+    "order": {
+      "name": "Test Shopper",
+      "country": "Testland",
+      "city": "Test City",
+      "month": "12",
+      "year": "2030"
+    },
+    "expected_alert": "Please fill out Name and Creditcard.",
+    "expected_products": [
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      }
+    ],
+    "expected_total": "360"
+  },
+  "Verify that an order with an empty form is refused": {
+    "products_to_add": [
+      "Samsung galaxy s6"
+    ],
+    "order": {},
+    "expected_alert": "Please fill out Name and Creditcard.",
+    "expected_products": [
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      }
+    ],
+    "expected_total": "360"
+  },
+  "Verify that an order with only a name and credit card is accepted": {
+    "products_to_add": [
+      "Samsung galaxy s6"
+    ],
+    "order": {
+      "name": "Test Shopper",
+      "credit card": "4111111111111111"
+    },
+    "expected_confirmation": "Thank you for your purchase!"
+  },
+  "Verify that a guest can place an order and gets a confirmation": {
+    "products_to_add": [
+      "Samsung galaxy s6"
+    ],
+    "expected_products": [
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      }
+    ],
+    "expected_total": "360",
+    "order": {
+      "name": "Test Shopper",
+      "country": "Testland",
+      "city": "Test City",
+      "credit card": "4111111111111111",
+      "month": "12",
+      "year": "2030"
+    },
+    "expected_confirmation": "Thank you for your purchase!",
+    "expected_amount": "360 USD"
+  },
+  "Verify that a customer can place an order and gets a confirmation": {
+    "products_to_add": [
+      "Samsung galaxy s6"
+    ],
+    "expected_products": [
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      }
+    ],
+    "expected_total": "360",
+    "order": {
+      "name": "Test Shopper",
+      "country": "Testland",
+      "city": "Test City",
+      "credit card": "4111111111111111",
+      "month": "12",
+      "year": "2030"
+    },
+    "expected_confirmation": "Thank you for your purchase!",
+    "expected_amount": "360 USD"
+  },
+  "Verify that the amount is correct for an order with two products": {
+    "products_to_add": [
+      "Samsung galaxy s6",
+      "Apple monitor 24"
+    ],
+    "expected_products": [
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      },
+      {
+        "name": "Apple monitor 24",
+        "price": "400"
+      }
+    ],
+    "expected_total": "760",
+    "order": {
+      "name": "Test Shopper",
+      "country": "Testland",
+      "city": "Test City",
+      "credit card": "4111111111111111",
+      "month": "12",
+      "year": "2030"
+    },
+    "expected_confirmation": "Thank you for your purchase!",
+    "expected_amount": "760 USD"
+  },
+  "Verify that the confirmation shows the date of the order": {
+    "products_to_add": [
+      "Samsung galaxy s6"
+    ],
+    "order": {
+      "name": "Test Shopper",
+      "country": "Testland",
+      "city": "Test City",
+      "credit card": "4111111111111111",
+      "month": "12",
+      "year": "2030"
+    },
+    "expected_confirmation": "Thank you for your purchase!"
+  },
+  "Verify that an order with an empty cart is refused": {
+    "order": {
+      "name": "Test Shopper",
+      "country": "Testland",
+      "city": "Test City",
+      "credit card": "4111111111111111",
+      "month": "12",
+      "year": "2030"
+    }
+  },
+  "Verify that a card number that is not a number is rejected": {
+    "products_to_add": [
+      "Samsung galaxy s6"
+    ],
+    "order": {
+      "name": "Test Shopper",
+      "country": "Testland",
+      "city": "Test City",
+      "credit card": "abcd",
+      "month": "12",
+      "year": "2030"
+    },
+    "problem_words": [
+      "card"
+    ],
+    "expected_products": [
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      }
+    ],
+    "expected_total": "360"
+  },
+  "Verify that an impossible expiry date is rejected": {
+    "products_to_add": [
+      "Samsung galaxy s6"
+    ],
+    "order": {
+      "name": "Test Shopper",
+      "country": "Testland",
+      "city": "Test City",
+      "credit card": "4111111111111111",
+      "month": "13",
+      "year": "2030"
+    },
+    "problem_words": [
+      "month",
+      "date",
+      "expir"
+    ],
+    "expected_products": [
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      }
+    ],
+    "expected_total": "360"
+  },
+  "Verify that an expiry date in the past is rejected": {
+    "products_to_add": [
+      "Samsung galaxy s6"
+    ],
+    "order": {
+      "name": "Test Shopper",
+      "country": "Testland",
+      "city": "Test City",
+      "credit card": "4111111111111111",
+      "month": "01",
+      "year": "2020"
+    },
+    "problem_words": [
+      "month",
+      "year",
+      "date",
+      "expir"
+    ],
+    "expected_products": [
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      }
+    ],
+    "expected_total": "360"
+  },
+  "Verify that a name made only of spaces is rejected": {
+    "products_to_add": [
+      "Samsung galaxy s6"
+    ],
+    "order": {
+      "name": "   ",
+      "country": "Testland",
+      "city": "Test City",
+      "credit card": "4111111111111111",
+      "month": "12",
+      "year": "2030"
+    },
+    "problem_words": [
+      "name"
+    ],
+    "expected_products": [
+      {
+        "name": "Samsung galaxy s6",
+        "price": "360"
+      }
+    ],
+    "expected_total": "360"
+  }
+}
