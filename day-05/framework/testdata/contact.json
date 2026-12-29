@@ -1,0 +1,33 @@
+{
+  "Verify that a visitor can fill in and send the contact form": {
+    "expected_fields": [
+      "email",
+      "name",
+      "message"
+    ],
+    "contact": {
+      "email": "qa.tester@example.com",
+      "name": "Test Visitor",
+      "message": "Test message, please ignore"
+    },
+    "expected_alert": "Thanks for the message!!"
+  },
+  "Verify that a contact form without a message is rejected": {
+    "contact": {
+      "email": "qa.tester@example.com",
+      "name": "Test Visitor"
+    },
+    "accepted_alert": "Thanks for the message!!"
+  },
+  "Verify that a contact form with an invalid email is rejected": {
+    "contact": {
+      "email": "not-an-email",
+      "name": "Test Visitor",
+      "message": "Test message, please ignore"
+    },
+    "accepted_alert": "Thanks for the message!!"
+  },
+  "Verify that the company video plays and stops when About us is closed": {
+    "seconds_to_play": 2
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "Verify that the categories are shown in the correct order": {
+    "expected_heading": "CATEGORIES",
+    "expected_categories": [
+      "Phones",
+      "Laptops",
+      "Monitors"
+    ]
+  },
+  "Verify that the first page lists 9 products with their details": {
+    "expected_products": [
+      {
+        "name": "Samsung galaxy s6",
+        "price": "$360"
+      },
+      {
+        "name": "Nokia lumia 1520",
+        "price": "$820"
+      },
+      {
+        "name": "Nexus 6",
+        "price": "$650"
+      },
+      {
+        "name": "Samsung galaxy s7",
+        "price": "$800"
+      },
+      {
+        "name": "Iphone 6 32gb",
+        "price": "$790"
+      },
+      {
+        "name": "Sony xperia z5",
+        "price": "$320"
+      },
+      {
+        "name": "HTC One M9",
+        "price": "$700"
+      },
+      {
+        "name": "Sony vaio i5",
+        "price": "$790"
+      },
+      {
+        "name": "Sony vaio i7",
+        "price": "$790"
+      }
+    ]
+  },
+  "Verify that Phones lists only the 7 phones": {
+    "category": "Phones",
+    "expected_names": [
+      "Samsung galaxy s6",
+      "Nokia lumia 1520",
+      "Nexus 6",
+      "Samsung galaxy s7",
+      "Iphone 6 32gb",
+      "Sony xperia z5",
+      "HTC One M9"
+    ]
+  },
+  "Verify that Laptops lists only the 6 laptops": {
+    "category": "Laptops",
+    "expected_names": [
+      "Sony vaio i5",
+      "Sony vaio i7",
+      "MacBook air",
+      "Dell i7 8gb",
+      "2017 Dell 15.6 Inch",
+      "MacBook Pro"
+    ]
+  },
+  "Verify that Monitors lists only the 2 monitors": {
+    "category": "Monitors",
+    "expected_names": [
+      "Apple monitor 24",
+      "ASUS Full HD"
+    ]
+  },
+  "Verify that the CATEGORIES heading shows the full list again": {
+    "category": "Monitors",
+    "expected_names": [
+      "Samsung galaxy s6",
+      "Nokia lumia 1520",
+      "Nexus 6",
+      "Samsung galaxy s7",
+      "Iphone 6 32gb",
+      "Sony xperia z5",
+      "HTC One M9",
+      "Sony vaio i5",
+      "Sony vaio i7"
+    ]
+  },
+  "Verify that Next lists the other 6 products": {
+    "expected_names": [
+      "Apple monitor 24",
+      "MacBook air",
+      "Dell i7 8gb",
+      "2017 Dell 15.6 Inch",
+      "ASUS Full HD",
+      "MacBook Pro"
+    ]
+  },
+  "Verify that Next is not offered on the last page": {
+    "expected_names": [
+      "Apple monitor 24",
+      "MacBook air",
+      "Dell i7 8gb",
+      "2017 Dell 15.6 Inch",
+      "ASUS Full HD",
+      "MacBook Pro"
+    ]
+  },
+  "Verify that Previous returns to the first page of products": {
+    "expected_names": [
+      "Samsung galaxy s6",
+      "Nokia lumia 1520",
+      "Nexus 6",
+      "Samsung galaxy s7",
+      "Iphone 6 32gb",
+      "Sony xperia z5",
+      "HTC One M9",
+      "Sony vaio i5",
+      "Sony vaio i7"
+    ]
+  },
+  "Verify that the first page has no previous page": {
+    "expected_names": [
+      "Samsung galaxy s6",
+      "Nokia lumia 1520",
+      "Nexus 6",
+      "Samsung galaxy s7",
+      "Iphone 6 32gb",
+      "Sony xperia z5",
+      "HTC One M9",
+      "Sony vaio i5",
+      "Sony vaio i7"
+    ]
+  },
+  "Verify that paging in a category lists only that category": {
+    "Phones": [
+      "Samsung galaxy s6",
+      "Nokia lumia 1520",
+      "Nexus 6",
+      "Samsung galaxy s7",
+      "Iphone 6 32gb",
+      "Sony xperia z5",
+      "HTC One M9"
+    ],
+    "Laptops": [
+      "Sony vaio i5",
+      "Sony vaio i7",
+      "MacBook air",
+      "Dell i7 8gb",
+      "2017 Dell 15.6 Inch",
+      "MacBook Pro"
+    ],
+    "Monitors": [
+      "Apple monitor 24",
+      "ASUS Full HD"
+    ]
+  },
+  "Verify that the banner has 3 slides": {
+    "slides": [
+      "Samsung1.jpg",
+      "nexus1.jpg",
+      "iphone1.jpg"
+    ]
+  },
+  "Verify that the banner moves by itself": {
+    "wait_seconds": 15
+  },
+  "Verify that the arrows move the banner": {
+    "slides": [
+      "Samsung1.jpg",
+      "nexus1.jpg",
+      "iphone1.jpg"
+    ]
+  },
+  "Verify that the indicators open the matching slide": {
+    "slides": [
+      "Samsung1.jpg",
+      "nexus1.jpg",
+      "iphone1.jpg"
+    ]
+  },
+  "Verify that a guest sees the guest menu on every page": {
+    "product": "Samsung galaxy s6",
+    "offered_items": [
+      "Home",
+      "Contact",
+      "About us",
+      "Cart",
+      "Log in",
+      "Sign up"
+    ],
+    "other_items": [
+      "Log out"
+    ]
+  },
+  "Verify that a customer sees the customer menu on every page": {
+    "product": "Samsung galaxy s6",
+    "expected_welcome": "Welcome",
+    "offered_items": [
+      "Home",
+      "Contact",
+      "About us",
+      "Cart",
+      "Log out"
+    ],
+    "other_items": [
+      "Log in",
+      "Sign up"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+# Test framework
+behave==1.3.3
+playwright==1.66.1
+python-dotenv==1.2.5
+# Type check
+mypy==2.5.0
